@@ -1,6 +1,7 @@
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { fetchWeather } from '../weather/weatherSlice'
 import { clearHistory, removeCity } from './historySlice'
+import './HistoryList.scss'
 
 export default function HistoryList() {
   const cities = useAppSelector((s) => s.history.cities)

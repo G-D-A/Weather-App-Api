@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { fetchWeather } from './weatherSlice'
+import Button from '../../components/Button'
+import './SearchForm.scss'
 
 export default function SearchForm() {
   const [city, setCity] = useState('')
@@ -20,7 +22,7 @@ export default function SearchForm() {
         onChange={(e) => setCity(e.target.value)}
         placeholder="Введите город, например Киев"
       />
-      <button disabled={loading}>{loading ? '...' : 'Найти'}</button>
+      <Button disabled={loading}>{loading ? '...' : 'Найти'}</Button>
     </form>
   )
 }

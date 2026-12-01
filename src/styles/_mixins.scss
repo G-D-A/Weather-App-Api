@@ -1,0 +1,16 @@
+@use 'variables' as *;
+
+// "Frosted glass" surface used by cards and chips
+@mixin glass($radius: $radius-lg) {
+  background: $surface;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(#fff, 0.25);
+  border-radius: $radius;
+  box-shadow: 0 10px 30px rgba(#000, 0.15);
+}
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}

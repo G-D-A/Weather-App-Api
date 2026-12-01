@@ -1,0 +1,47 @@
+@use 'sass:list';
+@use 'variables' as *;
+@use 'themes' as *;
+
+// Registered custom properties can be animated, so the gradient changes smoothly
+@property --bg-from {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #4facfe;
+}
+@property --bg-to {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #7b5cff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $font;
+  color: $text;
+}
+
+button {
+  font-family: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 48px $space-2;
+  background: linear-gradient(160deg, var(--bg-from), var(--bg-to));
+  transition: --bg-from 0.8s ease, --bg-to 0.8s ease;
+
+  @each $name, $colors in $themes {
+    &[data-theme='#{$name}'] {
+      --bg-from: #{list.nth($colors, 1)};
+      --bg-to: #{list.nth($colors, 2)};
+    }
+  }
+}

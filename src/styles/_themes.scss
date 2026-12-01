@@ -1,0 +1,11 @@
+// Background gradients per weather type: name -> (from, to)
+$themes: (
+  'default': (#4facfe, #7b5cff),
+  'clear-day': (#56b4ff, #ffb347),
+  'clear-night': (#1a1f4d, #4b3b8f),
+  'clouds': (#7f9bb5, #4a5f78),
+  'rain': (#4b6a88, #263a52),
+  'storm': (#3a3d5c, #1a1a2e),
+  'snow': (#a8c8e8, #6f8fb5),
+  'mist': (#9aa7b0, #6b7a85),
+);

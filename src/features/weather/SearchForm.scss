@@ -1,0 +1,28 @@
+@use '../../styles/variables' as *;
+
+.search {
+  display: flex;
+  gap: $space-1;
+  margin-bottom: $space-3;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px $space-2;
+    border: 2px solid transparent;
+    border-radius: $radius-sm;
+    font-size: 16px;
+    color: $primary;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+
+    &::placeholder {
+      color: #8a8aa5;
+    }
+
+    &:focus {
+      border-color: $primary;
+    }
+  }
+}

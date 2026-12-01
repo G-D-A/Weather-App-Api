@@ -1,0 +1,66 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.history {
+  margin-bottom: $space-3;
+  text-align: left;
+
+  &-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: $space-1;
+    font-size: 14px;
+    color: $text-muted;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    overflow: hidden;
+    @include glass($radius-pill);
+    box-shadow: none;
+  }
+}
+
+.chip,
+.chip-x,
+.link {
+  border: 0;
+  background: none;
+  color: $text;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chip {
+  padding: 6px 4px 6px 14px;
+}
+
+.chip-x {
+  padding: 6px 12px 6px 6px;
+  opacity: 0.7;
+}
+
+.chip:hover,
+.chip-x:hover {
+  opacity: 1;
+  background: $surface-hover;
+}
+
+.link {
+  padding: 0;
+  text-decoration: underline;
+  color: $text-muted;
+
+  &:hover {
+    color: $text;
+  }
+}

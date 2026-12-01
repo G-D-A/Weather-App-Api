@@ -1,0 +1,116 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.card {
+  @include glass;
+  padding: $space-3;
+  animation: fade-up 0.4s ease both;
+
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  .main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 110px;
+      height: 110px;
+      filter: drop-shadow(0 4px 8px rgba(#000, 0.25));
+      animation: float 4s ease-in-out infinite;
+    }
+  }
+
+  .temp {
+    font-size: 80px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .desc {
+    margin: 0 0 $space-2;
+    font-size: 18px;
+    text-transform: capitalize;
+    color: $text-muted;
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 4px;
+      border-radius: $radius-sm;
+      background: rgba(#fff, 0.12);
+      font-size: 13px;
+      color: $text-muted;
+
+      strong {
+        font-size: 16px;
+        color: $text;
+      }
+    }
+  }
+
+  @include mobile {
+    .temp {
+      font-size: 64px;
+    }
+  }
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin: $space-3 auto;
+  border: 4px solid rgba(#fff, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.hint {
+  color: $text-muted;
+}
+
+.error {
+  padding: 12px;
+  border-radius: $radius-sm;
+  background: $danger;
+  animation: fade-up 0.3s ease both;
+}

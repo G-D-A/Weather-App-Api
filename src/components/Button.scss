@@ -1,0 +1,26 @@
+@use '../styles/variables' as *;
+
+.btn {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: $radius-sm;
+  font-size: 16px;
+  font-weight: 500;
+  color: $text;
+  background: $primary;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+
+  &:hover:not(:disabled) {
+    background: $primary-hover;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
