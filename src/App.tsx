@@ -2,6 +2,7 @@ import { useAppSelector } from './app/hooks'
 import SearchForm from './features/weather/SearchForm'
 import WeatherCard from './features/weather/WeatherCard'
 import HistoryList from './features/history/HistoryList'
+import UnitToggle from './features/settings/UnitToggle'
 import { getWeatherTheme } from './features/weather/weatherTheme'
 import './App.scss'
 
@@ -14,6 +15,7 @@ export default function App() {
       <div className="app">
         <h1>Погода</h1>
         <SearchForm />
+        <UnitToggle />
         <HistoryList />
         <WeatherCard />
       </div>

@@ -1,8 +1,10 @@
 import { useAppSelector } from '../../app/hooks'
+import { formatTemp } from './formatTemp'
 import './WeatherCard.scss'
 
 export default function WeatherCard() {
   const { data, status, error } = useAppSelector((s) => s.weather)
+  const unit = useAppSelector((s) => s.settings.unit)
 
   if (status === 'idle') return <p className="hint">Найдите город, чтобы увидеть погоду</p>
   if (status === 'loading') return <div className="spinner" role="status" aria-label="Загрузка" />
@@ -20,11 +22,11 @@ export default function WeatherCard() {
           src={`https://openweathermap.org/img/wn/${data.icon}@4x.png`}
           alt={data.description}
         />
-        <span className="temp">{data.temp}°</span>
+        <span className="temp">{formatTemp(data.temp, unit)}°</span>
       </div>
       <p className="desc">{data.description}</p>
       <ul className="details">
-        <li>Ощущается<strong>{data.feelsLike}°</strong></li>
+        <li>Ощущается<strong>{formatTemp(data.feelsLike, unit)}°</strong></li>
         <li>Влажность<strong>{data.humidity}%</strong></li>
         <li>Ветер<strong>{data.windSpeed} м/с</strong></li>
       </ul>
